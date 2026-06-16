@@ -1,0 +1,402 @@
+<!-- Pattu & Petals — saree + cotton kidswear storefront (single-file site) -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pattu &amp; Petals — Handwoven Sarees &amp; Cotton Kidswear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Catamaran:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#F7F1E6; --ivory-2:#FBF7EE;
+    --ink:#2B2520; --ink-soft:#5A5048;
+    --peacock:#0F5057; --peacock-deep:#0A383D;
+    --marigold:#E0982E; --marigold-deep:#C97E1E;
+    --maroon:#7E2B3B;
+    --blush:#E7B2A9; --blush-soft:#F6DED8; --blush-bg:#FAEDE9;
+    --gold:#C9A24B;
+    --line:rgba(43,37,32,.14);
+    --shadow:0 18px 50px -22px rgba(15,80,87,.45);
+    --r:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Catamaran',system-ui,-apple-system,sans-serif;
+    background:var(--ivory); color:var(--ink);
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  .wrap{width:min(1180px,92vw);margin-inline:auto}
+  .eyebrow{
+    font-weight:700;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--marigold-deep);display:inline-flex;align-items:center;gap:.6em;
+  }
+  .eyebrow .ta{font-weight:600;letter-spacing:.04em;text-transform:none;font-size:.95rem;color:var(--peacock)}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--marigold)}
+
+  /* ---------- woven thread signature ---------- */
+  .selvedge{
+    height:14px;width:100%;
+    background:
+      repeating-linear-gradient(90deg,
+        var(--marigold) 0 2px, transparent 2px 9px),
+      var(--peacock-deep);
+    opacity:.9;
+  }
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(247,241,230,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0;gap:1rem}
+  .brand{display:flex;align-items:baseline;gap:.5ch;font-family:'Fraunces';font-weight:600;font-size:1.45rem;color:var(--peacock);letter-spacing:.01em}
+  .brand b{color:var(--maroon);font-weight:600}
+  .brand .amp{color:var(--marigold);font-style:italic;padding-inline:.1ch}
+  nav.links{display:flex;align-items:center;gap:1.7rem}
+  nav.links a{font-weight:500;font-size:.95rem;color:var(--ink-soft);transition:color .2s}
+  nav.links a:hover{color:var(--peacock)}
+  .wa-btn{
+    display:inline-flex;align-items:center;gap:.5ch;
+    background:var(--peacock);color:var(--ivory-2);
+    padding:.62rem 1.1rem;border-radius:100px;font-weight:600;font-size:.9rem;
+    transition:transform .2s, background .2s; white-space:nowrap;
+  }
+  .wa-btn:hover{background:var(--peacock-deep);transform:translateY(-1px)}
+  .wa-btn svg{width:16px;height:16px;fill:currentColor}
+  .menu-toggle{display:none;background:none;border:0;cursor:pointer;padding:.3rem}
+  .menu-toggle span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;border-radius:2px;transition:.25s}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;background:var(--peacock-deep);color:var(--ivory);overflow:hidden}
+  .hero .threads{position:absolute;inset:0;pointer-events:none;
+    background-image:repeating-linear-gradient(90deg,
+      rgba(224,152,46,.16) 0 1px, transparent 1px 26px);
+    mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);
+    animation:drift 14s linear infinite;
+  }
+  @keyframes drift{to{background-position:260px 0}}
+  .hero .weft{position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:repeating-linear-gradient(0deg,
+      rgba(247,241,230,.05) 0 1px, transparent 1px 30px);}
+  .hero-in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;padding:5rem 0 5.5rem}
+  .hero h1{font-size:clamp(2.6rem,5.4vw,4.3rem);line-height:1.04;font-weight:600;letter-spacing:-.01em}
+  .hero h1 em{font-style:italic;color:var(--marigold)}
+  .hero .lede{margin-top:1.3rem;font-size:1.12rem;max-width:34ch;color:rgba(247,241,230,.82);font-weight:300}
+  .hero .tamil{margin-top:1.5rem;font-size:1.05rem;color:var(--blush);letter-spacing:.03em}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+  .btn{display:inline-flex;align-items:center;gap:.5ch;padding:.85rem 1.5rem;border-radius:100px;font-weight:600;font-size:.98rem;transition:transform .2s, box-shadow .2s, background .2s;cursor:pointer;border:1.5px solid transparent}
+  .btn-pri{background:var(--marigold);color:var(--ink)}
+  .btn-pri:hover{background:#eaa53f;transform:translateY(-2px);box-shadow:0 12px 28px -12px rgba(224,152,46,.7)}
+  .btn-ghost{border-color:rgba(247,241,230,.4);color:var(--ivory)}
+  .btn-ghost:hover{border-color:var(--ivory);background:rgba(247,241,230,.08)}
+  /* hero stack card */
+  .hero-art{position:relative;height:360px}
+  .swatch{position:absolute;width:62%;border-radius:18px;box-shadow:var(--shadow);overflow:hidden;border:5px solid var(--ivory-2)}
+  .swatch::after{content:attr(data-l);position:absolute;left:12px;bottom:10px;font-family:'Catamaran';font-weight:600;font-size:.78rem;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45);letter-spacing:.02em}
+  .swatch i{display:block;padding-top:128%}
+  .s1{top:0;right:4%;transform:rotate(3deg);z-index:2}
+  .s2{bottom:0;left:2%;transform:rotate(-4deg);z-index:1;width:56%}
+  .weavetex{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.5;
+    background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 1px,transparent 1px 5px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 5px);}
+
+  /* ---------- intro band ---------- */
+  .band{background:var(--ivory-2);border-bottom:1px solid var(--line)}
+  .band-in{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;padding:3.4rem 0;align-items:center}
+  .band h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:600;line-height:1.15}
+  .band p{color:var(--ink-soft);font-size:1.05rem;max-width:46ch}
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+  .chip{font-size:.82rem;font-weight:600;color:var(--peacock);background:rgba(15,80,87,.08);padding:.4rem .85rem;border-radius:100px}
+
+  /* ---------- collection sections ---------- */
+  section.col{padding:4.5rem 0}
+  .col-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:2.2rem}
+  .col-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:600;line-height:1.08}
+  .col-head p{color:var(--ink-soft);max-width:40ch;margin-top:.4rem}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 10px 30px -20px rgba(43,37,32,.4);transition:transform .25s, box-shadow .25s;border:1px solid rgba(43,37,32,.06)}
+  .card:hover{transform:translateY(-6px);box-shadow:0 26px 46px -24px rgba(43,37,32,.5)}
+  .ph{position:relative;aspect-ratio:4/5;display:flex;align-items:flex-end;padding:1rem}
+  .ph::before{content:"";position:absolute;inset:0;mix-blend-mode:soft-light;opacity:.55;
+    background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 1px,transparent 1px 6px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 6px);}
+  .ph span{position:relative;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.28);padding:.3rem .6rem;border-radius:6px;backdrop-filter:blur(2px)}
+  .card .body{padding:1rem 1.1rem 1.2rem}
+  .card h3{font-family:'Catamaran';font-weight:700;font-size:1.05rem;letter-spacing:.01em}
+  .card .desc{color:var(--ink-soft);font-size:.9rem;margin-top:.15rem}
+  .card .foot{display:flex;align-items:center;justify-content:space-between;margin-top:.9rem}
+  .price{font-weight:800;color:var(--peacock);font-size:1.05rem}
+  .price small{font-weight:500;color:var(--ink-soft);font-size:.78rem}
+  .enquire{font-size:.85rem;font-weight:700;color:var(--maroon);display:inline-flex;gap:.35ch;align-items:center}
+  .enquire:hover{text-decoration:underline}
+  /* saree swatches */
+  .sa{background:linear-gradient(135deg,#0F5057,#0A383D)}
+  .sb{background:linear-gradient(135deg,#7E2B3B,#4A1622)}
+  .sc{background:linear-gradient(135deg,#E0982E,#A85E12)}
+  .sd{background:linear-gradient(135deg,#5B3B7E,#2E1B45)}
+  .se{background:linear-gradient(135deg,#2C6E63,#143b34)}
+  .sf{background:linear-gradient(135deg,#B5472E,#6E2114)}
+  /* kids section + swatches */
+  .kids{background:var(--blush-bg)}
+  .ka{background:linear-gradient(135deg,#EFA9A0,#D87A77)}
+  .kb{background:linear-gradient(135deg,#A9CBB7,#6FA587)}
+  .kc{background:linear-gradient(135deg,#F2CF7C,#E0A23C)}
+  .kd{background:linear-gradient(135deg,#9EC3D9,#5E94B5)}
+  .ke{background:linear-gradient(135deg,#C9ABD6,#9A6FB0)}
+  .kf{background:linear-gradient(135deg,#F0B49C,#D67E5C)}
+
+  /* ---------- values ---------- */
+  .values{background:var(--peacock);color:var(--ivory)}
+  .values-in{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;padding:3.4rem 0}
+  .val h3{font-family:'Catamaran';font-weight:700;font-size:1.08rem;margin-bottom:.3rem;display:flex;align-items:center;gap:.5ch}
+  .val p{color:rgba(247,241,230,.8);font-size:.93rem}
+  .val .dot{width:9px;height:9px;border-radius:50%;background:var(--marigold);display:inline-block}
+
+  /* ---------- about ---------- */
+  .about-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:center;padding:4.5rem 0}
+  .about-card{position:relative;aspect-ratio:1/1;border-radius:20px;background:
+    linear-gradient(135deg,var(--maroon),var(--peacock-deep));box-shadow:var(--shadow);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem}
+  .about-card .weavetex{opacity:.35}
+  .about-card .q{position:relative;font-family:'Fraunces';font-style:italic;font-size:1.5rem;color:var(--ivory);line-height:1.4}
+  .about h2{font-size:clamp(1.8rem,3.4vw,2.5rem);font-weight:600;margin-bottom:1rem}
+  .about p{color:var(--ink-soft);font-size:1.05rem;margin-bottom:1rem;max-width:50ch}
+
+  /* ---------- order ---------- */
+  .order{background:var(--ivory-2);border-top:1px solid var(--line)}
+  .order-in{padding:4.2rem 0;text-align:center}
+  .order h2{font-size:clamp(2rem,4vw,2.9rem);font-weight:600}
+  .order p{color:var(--ink-soft);max-width:48ch;margin:.8rem auto 0;font-size:1.06rem}
+  .order-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.4rem;text-align:left}
+  .ocard{background:#fff;border-radius:var(--r);padding:1.5rem;border:1px solid rgba(43,37,32,.08);transition:transform .2s,box-shadow .2s}
+  .ocard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .ocard .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:.9rem}
+  .ocard svg{width:22px;height:22px}
+  .ocard h3{font-family:'Catamaran';font-weight:700;font-size:1.1rem}
+  .ocard p{color:var(--ink-soft);font-size:.92rem;margin:.25rem 0 0}
+  .ocard a{font-weight:700;color:var(--peacock);font-size:.95rem;display:inline-block;margin-top:.7rem}
+  .ic-wa{background:#dcf3e3}.ic-wa svg{fill:#1faa53}
+  .ic-ig{background:#fbe3ec}.ic-ig svg{fill:#c13584}
+  .ic-ph{background:#e3eef0}.ic-ph svg{fill:var(--peacock)}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--peacock-deep);color:rgba(247,241,230,.75);font-size:.9rem}
+  .foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem;padding:2.6rem 0 2.8rem;align-items:center}
+  .foot-brand{font-family:'Fraunces';font-size:1.3rem;color:var(--ivory)}
+  .foot-brand .amp{color:var(--marigold);font-style:italic}
+  footer a:hover{color:var(--marigold)}
+  .foot-note{font-size:.8rem;color:rgba(247,241,230,.5);text-align:center;padding-bottom:1.8rem}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:900px){
+    .hero-in,.band-in,.about-in{grid-template-columns:1fr}
+    .hero-art{height:300px;order:-1}
+    .grid,.values-in,.order-cards{grid-template-columns:repeat(2,1fr)}
+    nav.links{position:fixed;inset:0 0 0 auto;width:min(78vw,320px);background:var(--ivory-2);
+      flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:1.3rem;
+      padding:5rem 2rem;transform:translateX(100%);transition:transform .3s;box-shadow:var(--shadow);z-index:60}
+    nav.links.open{transform:none}
+    .menu-toggle{display:block;z-index:61}
+    .band p,.about p{max-width:none}
+  }
+  @media(max-width:560px){
+    .grid,.values-in,.order-cards{grid-template-columns:1fr}
+    .hero-in{padding:3.2rem 0 3.8rem}
+    .nav-in .wa-btn{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="selvedge"></div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">Pattu <span class="amp">&amp;</span> <b>Petals</b></a>
+    <nav class="links" id="menu">
+      <a href="#sarees" onclick="closeMenu()">Sarees</a>
+      <a href="#kids" onclick="closeMenu()">Kids</a>
+      <a href="#about" onclick="closeMenu()">Our Story</a>
+      <a href="#order" onclick="closeMenu()">Order</a>
+      <a class="wa-btn" href="https://wa.me/919840744921?text=Hi!%20I%27d%20like%20to%20order%20from%20Pattu%20%26%20Petals." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607z"/></svg>
+        Order on WhatsApp
+      </a>
+    </nav>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="threads"></div><div class="weft"></div>
+  <div class="wrap hero-in">
+    <div class="reveal in">
+      <span class="eyebrow">Handloom house &nbsp;·&nbsp; <span class="ta">பட்டு &amp; பருத்தி</span></span>
+      <h1>Woven for the<br>whole <em>family.</em></h1>
+      <p class="lede">Graceful sarees for you, soft breathable cotton for the little ones — picked by hand, made for Indian days and festive nights.</p>
+      <div class="cta-row">
+        <a class="btn btn-pri" href="#sarees">Shop Sarees</a>
+        <a class="btn btn-ghost" href="#kids">Shop Kidswear</a>
+      </div>
+    </div>
+    <div class="hero-art reveal in">
+      <div class="swatch s1 sb" data-l="Festive Pattu Saree"><i></i><div class="weavetex"></div></div>
+      <div class="swatch s2 ka" data-l="Cotton Frock · Kids"><i></i><div class="weavetex"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="selvedge"></div>
+
+<!-- INTRO BAND -->
+<div class="band">
+  <div class="wrap band-in">
+    <div class="reveal">
+      <span class="eyebrow">Two worlds, one weave</span>
+      <h2>A drape for amma, a comfy fit for the kids — under one roof.</h2>
+    </div>
+    <div class="reveal">
+      <p>We started Pattu &amp; Petals because shopping for the family shouldn't mean ten different shops. Every piece is chosen for real life: comfortable cotton that breathes, weaves that last, and prices that make sense for everyday wear and big occasions alike.</p>
+      <div class="chips">
+        <span class="chip">Pure &amp; blended cotton</span>
+        <span class="chip">Handloom weaves</span>
+        <span class="chip">Festive silks</span>
+        <span class="chip">Kids 0–12 yrs</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SAREES -->
+<section class="col" id="sarees">
+  <div class="wrap">
+    <div class="col-head reveal">
+      <div>
+        <span class="eyebrow">For her &nbsp;·&nbsp; <span class="ta">பட்டு</span></span>
+        <h2>The Saree Collection</h2>
+        <p>From everyday cottons to festive Kanchipuram silks.</p>
+      </div>
+      <a class="btn btn-pri" href="#order">Enquire about a saree</a>
+    </div>
+    <div class="grid">
+      <article class="card reveal"><div class="ph sa"><span>Handloom Cotton</span></div><div class="body"><h3>Soft Handloom Cotton Saree</h3><p class="desc">Lightweight daily wear, contrast border.</p><div class="foot"><div class="price">₹1,250 <small>onward</small></div><a class="enquire" href="#order">Enquire →</a></div></div></article>
+      <article class="card reveal"><div class="ph sb"><span>Festive Pattu</span></div><div class="body"><h3>Festive Pattu Silk Saree</h3><p class="desc">Rich zari pallu for weddings &amp; functions.</p><div class="foot"><div class="price">₹4,900 <small>onward</small></div><a class="enquire" href="#order">Enquire →</a></div></div></article>
+      <article class="card reveal"><div class="ph sc"><span>Mul Cotton</span></div><div class="body"><h3>Marigold Mul Cotton Saree</h3><p class="desc">Breezy, summer-friendly, easy to drape.</p><div class="foot"><div class="price">₹990 <small>onward</small></div><a class="enquire" href="#order">Enquire →</a></div></div></article>
+      <article class="card reveal"><div class="ph sd"><span>Soft Silk</span></div><div class="body"><h3>Plum Soft Silk Saree</h3><p class="desc">Subtle sheen, all-day comfort.</p><div class="foot"><div class="price">₹2,800 <small>onward</small></div><a class="enquire" href="#order">Enquire →</a></div></div></article>
+      <article class="card reveal"><div class="ph se"><span>Linen Blend</span></div><div class="body"><h3>Teal Linen-Cotton Saree</h3><p class="desc">Crisp texture, office to evening.</p><div class="foot"><div class="price">₹1,750 <small>onward</small></div><a class="enquire" href="#order">Enquire →</a></div></div></article>
+      <article class="card reveal"><div class="ph sf"><span>Sungudi</span></div><div class="body"><h3>Madurai Sungudi Cotton</h3><p class="desc">Traditional tie-dye dots, handcrafted.</p><div class="foot"><div class="price">₹1,450 <small>onward</small></div><a class="enquire" href="#order">Enquire →</a></div></div></article>
+    </div>
+  </div>
+</section>
+
+<div class="selvedge"></div>
+
+<!-- KIDS -->
+<section class="col kids" id="kids">
+  <div class="wrap">
+    <div class="col-head reveal">
+      <div>
+        <span class="eyebrow">For the little ones &nbsp;·&nbsp; <span class="ta">பருத்தி</span></span>
+        <h2>Cotton Kidswear</h2>
+        <p>Soft, breathable, easy-wash cotton for ages 0–12.</p>
+      </div>
+      <a class="btn btn-pri" href="#order">Enquire about kidswear</a>
+    </div>
+    <div class="grid">
+      <article class="card reveal"><div class="ph ka"><span>Frocks</span></div><div class="body"><h3>Cotton Frock — Girls</h3><p class="desc">Bright prints, twirl-friendly, gentle on skin.</p><div class="foot"><div class="price">₹450 <small>onward</small></div><a class="enquire" href="#order">Enquire →</a></div></div></article>
+      <article class="card reveal"><div class="ph kb"><span>Kurta Sets</span></div><div class="body"><h3>Cotton Kurta-Pyjama — Boys</h3><p class="desc">Festive-ready, breathable, all-day play.</p><div class="foot"><div class="price">₹550 <small>onward</small></div><a class="enquire" href="#order">Enquire →</a></div></div></article>
+      <article class="card reveal"><div class="ph kc"><span>Daily Wear</span></div><div class="body"><h3>Everyday Cotton Sets</h3><p class="desc">Mix-and-match tees &amp; shorts, easy wash.</p><div class="foot"><div class="price">₹350 <small>onward</small></div><a class="enquire" href="#order">Enquire →</a></div></div></article>
+      <article class="card reveal"><div class="ph kd"><span>Rompers</span></div><div class="body"><h3>Newborn Cotton Rompers</h3><p class="desc">Soft seams for 0–18 month comfort.</p><div class="foot"><div class="price">₹320 <small>onward</small></div><a class="enquire" href="#order">Enquire →</a></div></div></article>
+      <article class="card reveal"><div class="ph ke"><span>Lehenga</span></div><div class="body"><h3>Cotton Lehenga — Girls</h3><p class="desc">Festive sparkle, comfy cotton lining.</p><div class="foot"><div class="price">₹780 <small>onward</small></div><a class="enquire" href="#order">Enquire →</a></div></div></article>
+      <article class="card reveal"><div class="ph kf"><span>Twinning</span></div><div class="body"><h3>Mom &amp; Me Cotton Sets</h3><p class="desc">Matching prints for amma and baby.</p><div class="foot"><div class="price">₹1,100 <small>set</small></div><a class="enquire" href="#order">Enquire →</a></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<div class="values">
+  <div class="wrap values-in">
+    <div class="val reveal"><h3><span class="dot"></span>Cotton-first</h3><p>Breathable fabrics chosen for hot, humid Indian weather — soft on grown-ups and babies alike.</p></div>
+    <div class="val reveal"><h3><span class="dot"></span>Handpicked</h3><p>Every saree and outfit is personally checked for weave, colour, and finish before it reaches you.</p></div>
+    <div class="val reveal"><h3><span class="dot"></span>Honest prices</h3><p>Direct sourcing means fair prices for everyday wear and festive occasions both.</p></div>
+    <div class="val reveal"><h3><span class="dot"></span>Easy ordering</h3><p>See it, message us on WhatsApp, and we pack and ship across India. Simple as that.</p></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="col about" id="about">
+  <div class="wrap about-in">
+    <div class="about-card reveal"><div class="weavetex"></div><p class="q">"Clothes that feel like home — for amma and the little ones."</p></div>
+    <div class="reveal">
+      <span class="eyebrow">Our story</span>
+      <h2>A small family shop with a big love for cotton.</h2>
+      <p>Pattu &amp; Petals is a new, family-run label born in Chennai. We bring together two things close to our heart — the timeless grace of a good saree and the everyday comfort of soft cotton kidswear.</p>
+      <p>We're just getting started, and we'd love for you to grow with us. Follow along, message us anytime, and tell us what you'd like to see next.</p>
+      <a class="btn btn-pri" href="#order" style="margin-top:.6rem">Say hello</a>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="order" id="order">
+  <div class="wrap order-in">
+    <span class="eyebrow" style="justify-content:center">Ready to order?</span>
+    <h2>Pick a piece, send us a message.</h2>
+    <p>No complicated checkout yet — just reach out and we'll help you choose, share more photos, and arrange delivery anywhere in India.</p>
+    <div class="order-cards">
+      <div class="ocard reveal">
+        <div class="ic ic-wa"><svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607z"/></svg></div>
+        <h3>WhatsApp</h3><p>Fastest way to order &amp; get live photos.</p>
+        <a href="https://wa.me/919840744921?text=Hi!%20I%27d%20like%20to%20order%20from%20Pattu%20%26%20Petals." target="_blank" rel="noopener">Message us →</a>
+      </div>
+      <div class="ocard reveal">
+        <div class="ic ic-ig"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 01-1.38-.9 3.7 3.7 0 01-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 3.68A6.16 6.16 0 1018.16 12 6.16 6.16 0 0012 5.84zm0 10.16A4 4 0 1116 12a4 4 0 01-4 4zm6.41-10.4a1.44 1.44 0 11-1.44-1.44 1.44 1.44 0 011.44 1.44z"/></svg></div>
+        <h3>Instagram</h3><p>See new arrivals &amp; styling ideas.</p>
+        <a href="#" onclick="return false">@pattu.and.petals →</a>
+      </div>
+      <div class="ocard reveal">
+        <div class="ic ic-ph"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.5 15.5 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24 11.4 11.4 0 003.57.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.57 3.57 1 1 0 01-.24 1.02l-2.21 2.2z"/></svg></div>
+        <h3>Call us</h3><p>Prefer talking? We're happy to help.</p>
+        <a href="tel:+919840744921">+91 98407 44921 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="selvedge"></div>
+  <div class="wrap foot-in">
+    <div class="foot-brand">Pattu <span class="amp">&amp;</span> Petals</div>
+    <div>Sarees &nbsp;·&nbsp; Cotton Kidswear &nbsp;·&nbsp; Chennai, India</div>
+    <div style="display:flex;gap:1.2rem">
+      <a href="#sarees">Sarees</a><a href="#kids">Kids</a><a href="#about">Story</a><a href="#order">Order</a>
+    </div>
+  </div>
+  <div class="foot-note">Placeholder site for Pattu &amp; Petals · Replace brand name, photos, prices, and links with your own.</div>
+</footer>
+
+<script>
+  function toggleMenu(){document.getElementById('menu').classList.toggle('open');}
+  function closeMenu(){document.getElementById('menu').classList.remove('open');}
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
